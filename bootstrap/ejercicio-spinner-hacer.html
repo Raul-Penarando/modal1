@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio Bootstrap - Spinner</title>
+
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body class="bg-light p-5">
+
+    <div class="container text-center">
+
+        <h1 class="mb-4">Simulación de carga de datos</h1>
+
+    <!--- Botón---------------------------------- -->
+        <!--------------HACER---------------->
+        <!-- -Crear botón con:
+         id="btnCargar"
+         color azul
+         texto: Cargar datos   -->
+    <button type="button" class="btn btn-primary" id="btnCargar">Cargar datos</button>
+
+  <!--- Spinner---------------------------------- -->
+        <!--------------HACER---------------->
+        <!-- -Crear spinner con:
+         id="spinner"
+         oculto, margen superior de 3    -->
+
+         <!--Crear una alerta con:
+         id="alerta"
+         success y oculta
+         el texto debe ser: Datos cargados correctamente-->
+
+         <div class="spinner-border d-none mt-3" id="spinner" role="status">
+  <span class="visually-hidden">Cargando...</span>
+</div>
+        <div class ="alert alert-success d-none" id ="alerta" role="alert">
+    Datos cargados correctamente
+        </div>
+    <!--- Alerta---------------------------------- -->    
+        <!--------------HACER---------------->
+         <!--Crear una alerta con:
+         id="alerta"
+         success y oculta
+         el texto debe ser: Datos cargados correctamente-->
+        
+    </div>
+
+    <script>
+        const boton = document.getElementById("btnCargar");
+        const spinner = document.getElementById("spinner");
+        const alerta = document.getElementById("alerta");
+
+        boton.addEventListener("click", function () {
+
+            // Desactivar botón
+            boton.disabled = true;
+
+            // Ocultar alerta anterior
+            alerta.classList.add("d-none");
+
+            // Mostrar spinner
+            spinner.classList.remove("d-none");
+
+            // Simular carga (2 segundos)
+            setTimeout(function () {
+
+                // Ocultar spinner
+                spinner.classList.add("d-none");
+
+                // Activar botón
+                boton.disabled = false;
+
+                // Mostrar alerta
+                alerta.classList.remove("d-none");
+
+            }, 2000);
+        });
+    </script>
+
+</body>
+
+</html>

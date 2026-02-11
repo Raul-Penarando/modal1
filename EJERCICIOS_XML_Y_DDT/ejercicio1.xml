@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+
+<!DOCTYPE tienda [
+    <!ELEMENT tienda (producto+)>
+
+    <!ELEMENT producto (nombre, precio, categoria, descripcion)>
+    <!ATTLIST producto id ID #REQUIRED>
+    <!ATTLIST producto disponible (si|no) "si">
+    <!ELEMENT nombre (#PCDATA)>
+    <!ELEMENT precio (#PCDATA)>
+    <!ELEMENT categoria (#PCDATA)>
+    <!ELEMENT descripcion (#PCDATA)>
+]>
+<tienda>
+    <producto id="A34" disponible="si"></producto>
+        <nombre>Aparato electrónico 1</nombre>
+        <precio>8.99</precio>
+        <categoria>Electrónica</categoria>
+        <descripcion>Aparato electronico xd</descripcion>
+    </producto>
+    <producto id="L22" disponible="no"></producto>
+        <nombre>EBook</nombre>
+        <precio>50</precio>
+        <categoria>Electrónica</categoria>
+        <descripcion>Otro aparato electrónico xd</descripcion>
+</tienda>
